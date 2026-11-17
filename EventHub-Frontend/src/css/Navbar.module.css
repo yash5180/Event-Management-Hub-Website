@@ -1,0 +1,99 @@
+.image {
+    height: 60px;
+}
+.MidNav {
+    display: flex;
+    gap: 30px;
+}
+
+.active {
+    text-decoration: underline;
+    text-decoration-color: #CD233A;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    color: #fefefe;
+    font-weight: 500;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.inActive {
+    color: #fefefe;
+    font-weight: 500;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-decoration: none;
+}
+
+.select {
+    border: none;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background: none;
+    color: #fefefe;
+}
+
+.select:hover {
+    color: #CD233A;
+}
+
+.select:focus {
+    outline: none;
+}
+
+.select option {
+    background-color: #17141b;
+    color: #fefefe;
+}
+.bt {
+    border: none;
+    border: 1px solid #b3b3b3;
+    padding: 10px;
+    background: transparent;
+    color: #fefefe;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.bt1 {
+    border: none;
+    padding: 10px;
+    background: #CD233A;
+    color: #fefefe;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.content1{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+.content2{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #151721;
+    padding: 7px;
+    border-radius: 50px;
+}
+.content2 p{
+    color: #A3A8b1;
+    font-size: 14px;
+}
+.content2 input{
+    border: none;
+    background: none;
+    outline: none;
+    color: #fefefe;
+}
+.content2 input::placeholder{
+    color: #A3A8b1;
+}
+.container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 2%;
+    padding-right: 2%;
+    backdrop-filter: blur(3px);
+    background-color: #0C0B15;
+}

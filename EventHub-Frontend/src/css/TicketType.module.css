@@ -1,0 +1,113 @@
+.content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content input {
+    border-radius: 8px;
+    padding: 8px;
+    border: none;
+    margin-top: 5px;
+    background: none;
+    outline: none;
+    color: #fefefe;
+}
+
+.content button {
+    border: none;
+    background: #CD233A;
+    color: #fefefe;
+    font-size: 14px;
+    padding: 8px 10px 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.container {
+    background: rgba(30, 25, 43, 0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 0 15px rgba(255, 70, 130, 0.25),
+        0 0 35px rgba(255, 50, 120, 0.15),
+        inset 0 0 15px rgba(255, 255, 255, 0.04);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.ticketInput :global(.MuiOutlinedInput-root) {
+    color: white;
+    border-radius: 10px;
+    background: transparent;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 14px;
+}
+
+.ticketInput :global(.MuiOutlinedInput-notchedOutline) {
+    border-color: #bdb6c2;
+}
+
+.ticketInput :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+    border-color: white;
+}
+
+.ticketInput :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+    border-color: #bdb6c2;
+    border-width: 1px;
+}
+
+.ticketInput :global(.MuiInputLabel-root) {
+    color: #888;
+    font-family: inherit;
+}
+
+.ticketInput :global(.MuiInputLabel-root.Mui-focused) {
+    color: white;
+}
+
+.ticketInput :global(input::placeholder) {
+    color: #888;
+}
+
+.content1 {
+    background: rgba(30, 25, 43, 0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.content2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30, 25, 43, 0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 15px 25px 15px 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+.content2 h4{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.content2 h4 i{
+    color: #CD233A;
+}
+.del{
+    background: none;
+    color: #CD233A;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+.del:hover{
+    transform: translateY(-2px);
+}
