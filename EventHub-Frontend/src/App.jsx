@@ -5,6 +5,9 @@ import Start from "./components/Start";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import ViewDetails from "./components/ViewDetails";
 import Layout from "./components/Layout";
+import AllEvent from "./components/AllEvent";
+import Billing from "./components/Billing";
+import SearchEvent from "./components/SearchEvent";
 
 const router = createBrowserRouter([
   {
@@ -30,6 +33,23 @@ const router = createBrowserRouter([
       {
         path: "/events/:id",
         element: <ViewDetails />,
+      },
+    ],
+  },
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: "/searchEvent",
+        element: <SearchEvent />,
+      },
+      {
+        path: "/events/bill",
+        element: <Billing />,
+      },
+      {
+        path: "/events/allevents",
+        element: <AllEvent />,
       },
     ],
   },

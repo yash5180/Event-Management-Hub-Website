@@ -42,7 +42,7 @@ export class Event {
   image: string;
 
   @OneToMany(()=>TicketType,(ticketType)=>ticketType.event)
-  ticketType:TicketType;
+  ticketType:TicketType[];
 
   @CreateDateColumn()
   createdAt: Date;

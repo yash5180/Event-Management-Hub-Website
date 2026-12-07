@@ -1,9 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Event } from './entity/event.entity';
-import { Repository } from 'typeorm';
+import { ILike, Repository } from 'typeorm';
 import { CreateEventDto } from './dto/create-event.dto';
 import { TicketType } from '../ticket_type/entity/ticketType.enity';
+import { title } from 'process';
 
 @Injectable()
 export class EventService {
@@ -46,16 +47,22 @@ export class EventService {
     return await this.eventRepo.find();
   }
 
-  async findEventById(id:number){
+  async findEventById(id: number) {
     const event = await this.eventRepo.findOne({
-        where:{ id},
-        relations:{
-            ticketType:true,
-        }
-    })
-    if(!event){
-        throw new NotFoundException("Event Not Found");
+      where: { id },
+      relations: {
+        ticketType: true,
+      },
+    });
+    if (!event) {
+      throw new NotFoundException('Event Not Found');
     }
     return event;
+  }
+
+  async searchEvent(search: string) {
+    return this.eventRepo.find({
+      where: [{ title: ILike(`%${search}%`) }, { city: ILike(`%${search}%`) }],
+    });
   }
 }

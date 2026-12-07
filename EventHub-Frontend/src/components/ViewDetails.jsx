@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import styles from "../css/ViewDetails.module.css";
 import { useEffect, useState } from "react";
 import axios from "../api/axios";
@@ -6,12 +6,27 @@ import joiners from "../images/joiners.png";
 import map from "../images/map.png";
 import org from "../images/organizer.png";
 
-
 const ViewDetails = () => {
   const { id } = useParams();
   const [event, setEvent] = useState();
   const [ticketType, setTicketType] = useState([]);
   const [events, setEvents] = useState([]);
+  const [quantities, setQuantities] = useState({});
+  const increment = (id) => {
+    setQuantities((prev) => ({
+      ...prev,
+      [id]: Math.max(prev[id] || 0) + 1,
+    }));
+  };
+  const decrement = (id) => {
+    setQuantities((prev) => ({
+      ...prev,
+      [id]: Math.max((prev[id] || 0) - 1, 0),
+    }));
+  };
+  const total = ticketType.reduce((sum, ticket) => {
+    return sum + Number(ticket.price) * (quantities[ticket.id] || 0);
+  }, 0);
   useEffect(() => {
     const fetchEvent = async () => {
       try {
@@ -109,66 +124,73 @@ const ViewDetails = () => {
           {ticketType.map((ticket) => (
             <div key={ticket.id} className={styles.content6}>
               <h5>{ticket.name}</h5>
+              <div className={styles.content22}>
+                <button onClick={() => decrement(ticket.id)}>-</button>
+                <span>{quantities[ticket.id] || 0}</span>
+                <button onClick={() => increment(ticket.id)}>+</button>
+              </div>
               <p>Price: ₹{ticket.price}</p>
             </div>
           ))}
           <div className={styles.content7}>
             <p>Total</p>
-            <p>₹999</p>
+            <p>₹{total}</p>
           </div>
           <div>
-            <button className={styles.bt}>Proceed to Checkout</button>
+            <Link to="/events/bill">
+              <button className={styles.bt}>Proceed to Checkout</button>
+            </Link>
           </div>
         </div>
       </div>
       <div className={styles.content11}>
-      <div className={styles.content8}>
-        <h3 className={styles.about}>About This Event</h3>
-        <p className={styles.para}>
-          Neon Night is back with a bigger stage, louder beats, and an
-          unforgettable lineup of artists. Get ready for a night filled with
-          high-energy performances, stunning visuals, and an electric crowd.
-          whether you're a die-hard music fan or just looking for an amazing
-          experience, this festival is the place to be.
-        </p>
-        <div className={styles.content9}>
-          <div className={styles.content10}>
-            <p className={styles.icons}>
-              <i class="fa-solid fa-music"></i>
-            </p>
-            <p className={styles.tit}>Live Performances</p>
-          </div>
-          <div className={styles.content10}>
-            <p className={styles.icons}>
-              <i class="fa-solid fa-star"></i>
-            </p>
-            <p className={styles.tit}>Stunning Light Show</p>
-          </div>
-          <div className={styles.content10}>
-            <p className={styles.icons}>
-              <i class="fa-solid fa-martini-glass-empty"></i>
-            </p>
-            <p className={styles.tit}>Food & Beverages</p>
-          </div>
-          <div className={styles.content10}>
-            <p className={styles.icons}>
-              <i class="fa-solid fa-gift"></i>
-            </p>
-            <p className={styles.tit}>Exclusive Merchandise</p>
-          </div>
-        </div>
-      </div>
-      <div className={styles.content13}>
-        <h3>Venue</h3>
-        <div className={styles.content12}>
-            <img src={map} alt="" className={styles.image}/>
-            <div className={styles.content14}>
-                <h3>{event.venue}</h3>
-                <h4>{event.city}</h4>
-                <button>View On Map</button>
+        <div className={styles.content8}>
+          <h3 className={styles.about}>About This Event</h3>
+          <p className={styles.para}>
+            Neon Night is back with a bigger stage, louder beats, and an
+            unforgettable lineup of artists. Get ready for a night filled with
+            high-energy performances, stunning visuals, and an electric crowd.
+            whether you're a die-hard music fan or just looking for an amazing
+            experience, this festival is the place to be.
+          </p>
+          <div className={styles.content9}>
+            <div className={styles.content10}>
+              <p className={styles.icons}>
+                <i class="fa-solid fa-music"></i>
+              </p>
+              <p className={styles.tit}>Live Performances</p>
             </div>
+            <div className={styles.content10}>
+              <p className={styles.icons}>
+                <i class="fa-solid fa-star"></i>
+              </p>
+              <p className={styles.tit}>Stunning Light Show</p>
+            </div>
+            <div className={styles.content10}>
+              <p className={styles.icons}>
+                <i class="fa-solid fa-martini-glass-empty"></i>
+              </p>
+              <p className={styles.tit}>Food & Beverages</p>
+            </div>
+            <div className={styles.content10}>
+              <p className={styles.icons}>
+                <i class="fa-solid fa-gift"></i>
+              </p>
+              <p className={styles.tit}>Exclusive Merchandise</p>
+            </div>
+          </div>
         </div>
-      </div>
+        <div className={styles.content13}>
+          <h3>Venue</h3>
+          <div className={styles.content12}>
+            <img src={map} alt="" className={styles.image} />
+            <div className={styles.content14}>
+              <h3>{event.venue}</h3>
+              <h4>{event.city}</h4>
+              <button>View On Map</button>
+            </div>
+          </div>
+        </div>
       </div>
       <div>
         <div className={styles.content16}>
@@ -177,11 +199,14 @@ const ViewDetails = () => {
             <button>Follow</button>
           </div>
           <div className={styles.content17}>
-            <img src={org} alt="" className={styles.image1}/>
+            <img src={org} alt="" className={styles.image1} />
             <div className={styles.content19}>
               <h3>eStage Events</h3>
               <p>Event Organizer</p>
-              <p className={styles.para1}>We create experience that bring bring people together through the power of music, art, and culture.</p>
+              <p className={styles.para1}>
+                We create experience that bring bring people together through
+                the power of music, art, and culture.
+              </p>
             </div>
             <div className={styles.content18}>
               <div>
@@ -199,14 +224,37 @@ const ViewDetails = () => {
             </div>
           </div>
         </div>
-        <div>
-          <div>
+        <div className={styles.gr}>
+          <div className={styles.vie}>
             <h3>Similar Event</h3>
             <button>View all</button>
           </div>
-          {/* {events.map((event)=>()=>(
-
-          ))} */}
+          <div className={styles.grd}>
+            {events.map((event) => (
+              <Link
+                to={`/events/${event.id}`}
+                key={event.id}
+                style={{ textDecoration: "none" }}
+              >
+                <div key={event.id} className={styles.content21}>
+                  <img src={event.image} alt="" />
+                  <p className={styles.tits}>{event.title}</p>
+                  <p className={styles.dats}>
+                    <span>
+                      <i class="fa-regular fa-calendar"></i>
+                    </span>{" "}
+                    &nbsp;&nbsp;{formatDate(event.startDate)}
+                  </p>
+                  <p className={styles.dats}>
+                    <span>
+                      <i class="fa-solid fa-location-dot"></i>
+                    </span>{" "}
+                    &nbsp;&nbsp;{event.venue}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </div>

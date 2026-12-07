@@ -1,7 +1,7 @@
 import bg from "../images/Homebg.png";
 import styles from "../css/Home.module.css";
 import logo from "../images/newLogo.png";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import foot from "../images/foot.png";
 import CreateEventModal from "./CreateEventModal";
 import { useEffect, useState } from "react";
@@ -14,6 +14,7 @@ const Home = () => {
   const { user, isLoggedIn } = useSelector((state) => state.auth);
   const [open, setOpen] = useState(false);
   const [events, setEvents] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const getEvents = async () => {
@@ -65,9 +66,11 @@ const Home = () => {
               </NavLink>
             </nav>
             <div className={styles.last}>
+              <Link to='/searchEvent'>
               <p className={styles.search}>
                 <i class="fa-solid fa-magnifying-glass"></i>
               </p>
+              </Link>
               {isLoggedIn ? (
                 <>
                   <Avatar sx={{ bgcolor: "#F0114C" ,cursor:'pointer'}}>
@@ -100,6 +103,7 @@ const Home = () => {
               Discover unmissable events, connect with community, and be part of
               something bigger.
             </p>
+            <Link to='/searchEvent' style={{textDecoration:'none',color:'inherit'}}>
             <div className={styles.searchbox}>
               <p>
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -107,6 +111,7 @@ const Home = () => {
               <input type="text" placeholder="Search for events..." />
               <button className={styles.bt2}>Search</button>
             </div>
+            </Link>
             <div className={styles.content3}>
               <p>
                 <i class="fa-solid fa-music"></i>&nbsp;&nbsp;Music
@@ -130,9 +135,12 @@ const Home = () => {
           </div>
         </div>
         <div className={styles.content4}>
+          <div className={styles.content20}>
           <h1>
             Featured <span style={{ color: "#CD233A" }}>Events</span>
           </h1>
+          <button onClick={()=>navigate("/events/allevents")} className={styles.vw}>View all</button>
+          </div>
           <div className={styles.content9}>
             {events.map((event) => (
               <EventCard event={event} key={event.id} />

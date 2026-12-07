@@ -64,9 +64,9 @@ const TicketType = ({onChange}) => {
             name="name"
             value={ticketType.name}
             onChange={handleChange}
-            required
             size="small"
             className={styles.ticketInput}
+            style={{background:"none"}}
           />
           <TextField
             id="outlined-basic"
@@ -75,10 +75,10 @@ const TicketType = ({onChange}) => {
             name="price"
             value={ticketType.price}
             onChange={handleChange}
-            required
             size="small"
             type="number"
             className={styles.ticketInput}
+            style={{background:"none"}}
           />
           <TextField
             id="outlined-basic"
@@ -87,10 +87,10 @@ const TicketType = ({onChange}) => {
             name="totalQuantity"
             value={ticketType.totalQuantity}
             onChange={handleChange}
-            required
             size="small"
             type="number"
             className={styles.ticketInput}
+            style={{background:"none"}}
           />
           <button onClick={addTicket} type="button">
             Add Ticket

@@ -267,3 +267,21 @@
     color: #fefefe;
     cursor: pointer;
 }
+.content20{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.vw{
+    padding: 8px;
+    background: none;
+    border: 1px solid #F0114C;
+    margin-top: 10px;
+    border-radius: 10px;
+    color: #F0114C;
+    cursor: pointer;
+    transition:all 0.3 ease;
+}
+.vw:hover{
+    transform: translateY(-3px);
+}
