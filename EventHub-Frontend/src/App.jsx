@@ -8,6 +8,8 @@ import Layout from "./components/Layout";
 import AllEvent from "./components/AllEvent";
 import Billing from "./components/Billing";
 import SearchEvent from "./components/SearchEvent";
+import Dashboard from "./components/Dashboard";
+import MyEvents from "./components/MyEvents";
 
 const router = createBrowserRouter([
   {
@@ -27,18 +29,12 @@ const router = createBrowserRouter([
     element: <Home />,
   },
   {
-    path: "/events/:id",
     element: <Layout />,
     children: [
       {
         path: "/events/:id",
         element: <ViewDetails />,
       },
-    ],
-  },
-  {
-    element: <Layout />,
-    children: [
       {
         path: "/searchEvent",
         element: <SearchEvent />,
@@ -51,6 +47,14 @@ const router = createBrowserRouter([
         path: "/events/allevents",
         element: <AllEvent />,
       },
+      {
+        path:"/events/dashboard",
+        element:<Dashboard/>
+      },
+      {
+        path:'/events/myevents',
+        element:<MyEvents/>
+      }
     ],
   },
 ]);

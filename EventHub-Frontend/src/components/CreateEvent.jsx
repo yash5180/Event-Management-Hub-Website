@@ -74,8 +74,7 @@ const CreateEvent = () => {
       });
       setTicketTypes([]);
     } catch (error) {
-      console.log("Status:", error.response?.status);
-      console.log("Backend error:", error.response?.data);
+     console.log(error);
     }
   };
 

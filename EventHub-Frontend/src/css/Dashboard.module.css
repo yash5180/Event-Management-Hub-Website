@@ -1,0 +1,137 @@
+.image {
+    height: 250px;
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 1px solid #3F1D35;
+    margin-top: 10px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 15% 85%;
+}
+
+.content1 {
+    border-right: 1px solid #241124;
+    height: 100vh;
+}
+
+.content1 nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 120px;
+    padding: 10px;
+    gap: 10px;
+}
+
+.active {
+    color: #fefefe;
+    font-size: 16px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #8E1140;
+    border: 1px solid #B70F4A;
+}
+
+.inActive {
+    color: #fefefe;
+    font-size: 16px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content2{
+    padding: 20px;
+}
+
+.content3 p{
+    color: #EE2369;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.content3 h1{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 35px;
+    color: #fefefe;
+    margin-top: 5px;
+}
+.content4{
+    position: absolute;
+    top: 30px;
+    left: 20px;
+}
+.content4 h3{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 28px;
+    color: #fefefe;
+}
+
+.content4 h1{
+    font-size:45px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fefefe;
+}
+
+.content4 p{
+    color: #B4A6BF;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 5px;
+}
+.content5{
+    position: relative;
+}
+.content6 {
+    margin-top: 25px;
+    display: flex;
+    gap: 20px;
+}
+
+.content6 button{
+    padding: 10px 20px;
+    color: #fefefe;
+    border: none;
+    border-radius: 14px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.content7{
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    gap: 20px;
+    background-color: #150C1F;
+    border-radius: 15px;
+    border: 2px solid #1F1422;
+}
+
+.content8{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+.icon{
+    font-size: 30px;
+    padding: 15px;
+    color: #F62E97;
+    background-color: #440A2B;
+    border-radius: 15px;
+}
+
+.tit{
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fefefe;
+}
+
+.para{
+    font-family: Arial, Helvetica, sans-serif;
+    color: #625F72;
+    margin-top: 5px;
+}

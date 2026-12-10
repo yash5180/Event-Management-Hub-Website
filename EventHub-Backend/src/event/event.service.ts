@@ -1,10 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Event } from './entity/event.entity';
 import { ILike, Repository } from 'typeorm';
 import { CreateEventDto } from './dto/create-event.dto';
 import { TicketType } from '../ticket_type/entity/ticketType.enity';
 import { title } from 'process';
+import { EditEventDto } from './dto/edit-event.dto';
 
 @Injectable()
 export class EventService {
@@ -60,9 +61,33 @@ export class EventService {
     return event;
   }
 
+  async getUserEvents(userId:number){
+    const events = await this.eventRepo.find({
+      where : [{organizerId:userId}]
+    });
+
+    return events;
+  }
+
   async searchEvent(search: string) {
     return this.eventRepo.find({
       where: [{ title: ILike(`%${search}%`) }, { city: ILike(`%${search}%`) }],
     });
+  }
+
+  async editEvent(dto:EditEventDto, id:number, userId:number){
+    const event = await this.eventRepo.preload({
+      id,...dto
+    });
+
+    if(!event){
+      throw new NotFoundException("Event not exist");
+    }
+
+    if(event.organizerId !== userId){
+      throw new ForbiddenException("You Cannot Perform This Operation");
+    }
+
+    return this.eventRepo.save(event);
   }
 }

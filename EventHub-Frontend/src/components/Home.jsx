@@ -66,16 +66,21 @@ const Home = () => {
               </NavLink>
             </nav>
             <div className={styles.last}>
-              <Link to='/searchEvent'>
-              <p className={styles.search}>
-                <i class="fa-solid fa-magnifying-glass"></i>
-              </p>
+              <Link to="/searchEvent">
+                <p className={styles.search}>
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </p>
               </Link>
               {isLoggedIn ? (
                 <>
-                  <Avatar sx={{ bgcolor: "#F0114C" ,cursor:'pointer'}}>
-                    {user?.name?.charAt(0).toUpperCase()}
-                  </Avatar>
+                  <Link
+                    to="/events/dashboard"
+                    style={{ textDecoration: "none" }}
+                  >
+                    <Avatar sx={{ bgcolor: "#F0114C", cursor: "pointer" }}>
+                      {user?.name?.charAt(0).toUpperCase()}
+                    </Avatar>
+                  </Link>
                   <span className={styles.name}>{user?.name}</span>
                 </>
               ) : (
@@ -103,14 +108,17 @@ const Home = () => {
               Discover unmissable events, connect with community, and be part of
               something bigger.
             </p>
-            <Link to='/searchEvent' style={{textDecoration:'none',color:'inherit'}}>
-            <div className={styles.searchbox}>
-              <p>
-                <i class="fa-solid fa-magnifying-glass"></i>
-              </p>
-              <input type="text" placeholder="Search for events..." />
-              <button className={styles.bt2}>Search</button>
-            </div>
+            <Link
+              to="/searchEvent"
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <div className={styles.searchbox}>
+                <p>
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </p>
+                <input type="text" placeholder="Search for events..." />
+                <button className={styles.bt2}>Search</button>
+              </div>
             </Link>
             <div className={styles.content3}>
               <p>
@@ -136,10 +144,15 @@ const Home = () => {
         </div>
         <div className={styles.content4}>
           <div className={styles.content20}>
-          <h1>
-            Featured <span style={{ color: "#CD233A" }}>Events</span>
-          </h1>
-          <button onClick={()=>navigate("/events/allevents")} className={styles.vw}>View all</button>
+            <h1>
+              Featured <span style={{ color: "#CD233A" }}>Events</span>
+            </h1>
+            <button
+              onClick={() => navigate("/events/allevents")}
+              className={styles.vw}
+            >
+              View all
+            </button>
           </div>
           <div className={styles.content9}>
             {events.map((event) => (

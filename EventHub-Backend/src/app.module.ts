@@ -1,4 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
@@ -13,17 +18,27 @@ import { BookingModule } from './booking/booking.module';
 import { BookingItemModule } from './booking-item/booking-item.module';
 
 @Module({
-  imports: [ConfigModule.forRoot({isGlobal:true}),TypeOrmModule.forRoot(dataSourceOption),UserModule, AuthModule, EventModule, TicketTypeModule, BookingModule, BookingItemModule],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    TypeOrmModule.forRoot(dataSourceOption),
+    UserModule,
+    AuthModule,
+    EventModule,
+    TicketTypeModule,
+    BookingModule,
+    BookingItemModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
-    .apply(AuthMiddleware)
-    .forRoutes({
-      path: 'event/createEvent',
-        method: RequestMethod.POST,
-    })
+      .apply(AuthMiddleware)
+      .exclude(
+        { path: 'auth/signup', method: RequestMethod.POST },
+        { path: 'auth/login', method: RequestMethod.POST },
+      )
+      .forRoutes('*');
   }
 }
