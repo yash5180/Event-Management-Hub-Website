@@ -20,7 +20,11 @@ import { BookingItemModule } from './booking-item/booking-item.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    TypeOrmModule.forRoot(dataSourceOption),
+    TypeOrmModule.forRootAsync({
+      useFactory: () => ({
+        ...dataSourceOption,
+      }),
+    }),
     UserModule,
     AuthModule,
     EventModule,
