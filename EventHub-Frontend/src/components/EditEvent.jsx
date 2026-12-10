@@ -111,7 +111,7 @@ useEffect(() => {
         ),
       };
 
-      await api.patch(`/event/${Id}`, eventData);
+      await api.patch(`/event/edit/${Id}`, eventData);
 
       alert("Event updated successfully!");
 
