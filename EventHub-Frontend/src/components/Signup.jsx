@@ -5,7 +5,6 @@ import styles from "../css/Signup.module.css";
 import { Link } from "react-router-dom";
 import join from "../images/joiners.png";
 import { useState } from "react";
-import axios from "axios";
 import api from "../api/axios";
 
 const Signup = () => {

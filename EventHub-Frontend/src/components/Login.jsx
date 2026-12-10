@@ -3,9 +3,9 @@ import logo from "../images/EventLogo.png";
 import styles from "../css/Login.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import axios from "axios";
 import { useDispatch } from 'react-redux';
 import { login } from "../redux/authSlice";
+import api from "../api/axios";
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -25,8 +25,8 @@ const Login = () => {
   const registerUser = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post(
-        "http://localhost:3000/auth/login",
+      const response = await api.post(
+        "/auth/login",
         user,
         {
           withCredentials: true,
