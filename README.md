@@ -383,14 +383,14 @@ Potential future improvements include:
 
 Add your 3–5 minute application demonstration video here:
 
-`[Insert demo video link]`
+https://drive.google.com/file/d/1u_QjDh6rnzz_-DL7qrsi_nMd9tU2zr3U/view?usp=drive_link
 
 ## Test Credentials
 
 For reviewer access, provide a dedicated test account after creating it in the deployed application:
 
-- Email: `[Add test account email]`
-- Password: `[Share securely with the reviewer]`
+- Email: test02@gmail.com
+- Password: 12345678
 
 Do not publish your personal account credentials or production secrets.
 
