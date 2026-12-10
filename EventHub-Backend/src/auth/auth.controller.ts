@@ -21,8 +21,8 @@ export class AuthController {
     const result = await this.authService.login(dto);
     res.cookie('access_token', result.access_token, {
       httpOnly: true,
-      secure: false,
-      sameSite: 'lax',
+      secure: true,
+      sameSite: 'none',
       maxAge: 24 * 60 * 60 * 1000,
     });
     return {
