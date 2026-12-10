@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import join from "../images/joiners.png";
 import { useState } from "react";
 import axios from "axios";
+import api from "../api/axios";
 
 const Signup = () => {
   const [user, setUser] = useState({
@@ -29,8 +30,8 @@ const Signup = () => {
     try {
       const { confirmPassword, ...registerData } = user;
 
-      const respone = await axios.post(
-        "http://localhost:3000/auth/register",
+      const respone = await api.post(
+        "/auth/register",
         registerData,
       );
       alert("Registered Successfull");
