@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../css/Card.module.css";
 
 const Card = ({ event }) => {
@@ -11,6 +12,7 @@ const Card = ({ event }) => {
     });
   };
   return (
+    <Link to={`/events/${event.id}`} style={{textDecoration:"none"}}>
     <div key={event.id} className={styles.container}>
       <img src={event.image} alt="" className={styles.image} />
       <div className={styles.content1}>
@@ -29,6 +31,7 @@ const Card = ({ event }) => {
         </p>
       </div>
     </div>
+    </Link>
   );
 };
 
