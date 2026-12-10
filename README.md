@@ -4,56 +4,34 @@
   <strong>A Full-Stack Event Management & Registration Platform</strong>
 </p>
 
-EventHub is a full-stack web application designed to simplify event creation, discovery, and management. It allows users to create and manage events through an intuitive dashboard, explore available events, and manage ticket categories.
+<p align="center">
+  A platform to create, discover, manage, and register for events.
+</p>
 
-Built with React.js, NestJS, TypeScript, PostgreSQL, and TypeORM.
+## Live Application
 
----
-
-## Table of Contents
-
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Application Screenshots](#application-screenshots)
-- [Database Schema](#database-schema)
-- [Installation and Setup](#installation-and-setup)
-- [Environment Variables](#environment-variables)
-- [API Modules](#api-modules)
-- [Security](#security)
-- [Assumptions](#assumptions)
-- [Future Improvements](#future-improvements)
-- [Author](#author)
-
----
+- **Frontend:** https://eventhub-frontend-beta.vercel.app/
+- **Backend:** https://eventhub-backend-zoz2.onrender.com
+- **GitHub Repository:** https://github.com/yash5180/Event-Management-Hub-Website
 
 ## Project Overview
 
-EventHub provides an organized platform for managing events.
+EventHub is a full-stack event management and registration platform designed to simplify event creation, discovery, and management.
 
-The application includes a React-based frontend and a NestJS backend connected to a PostgreSQL database.
+The platform allows organizers to create and manage events through a dashboard, configure ticket categories and prices, and publish events for participants. Users can explore available events, search for events, view event details, and manage their bookings.
 
-The main objective is to provide a centralized platform where users can:
-
-- Register and log in.
-- Create and manage events.
-- Explore available events.
-- Search for events.
-- View event details.
-- Create and manage ticket categories.
-- Edit existing events through a dashboard.
+The application is built using React.js, NestJS, TypeScript, PostgreSQL, and TypeORM.
 
 ## Features
 
-### Authentication
+### 1. Authentication
 - User registration and login.
-- Password hashing.
+- Password hashing using bcrypt.
 - JWT-based authentication.
-- Cookie-based authentication.
+- HTTP-only cookie-based authentication.
 - Protected backend routes.
 
-### Event Management
+### 2. Event Management
 - Create new events.
 - View all available events.
 - Search events.
@@ -61,20 +39,25 @@ The main objective is to provide a centralized platform where users can:
 - Edit existing events.
 - Manage personal events through the dashboard.
 
-### Ticket Management
+### 3. Ticket Management
 - Create multiple ticket categories.
-- Set ticket prices.
-- Configure ticket quantities.
-- Display ticket information.
+- Configure ticket prices.
+- Set ticket quantities.
+- Display available ticket information.
 
-### Dashboard
+### 4. Booking and Registration
+- Event participant registration.
+- Ticket selection and booking.
+- Booking and booking-item management.
+
+### 5. Dashboard
 - Dedicated event management dashboard.
 - View events created by the logged-in user.
 - Access event editing functionality.
 - Manage existing events.
 
-### User Interface
-- Modern and responsive interface.
+### 6. User Interface
+- Responsive interface.
 - Reusable React components.
 - Event cards and previews.
 - Form-based event creation and editing.
@@ -89,13 +72,18 @@ The main objective is to provide a centralized platform where users can:
 | Material UI | UI components |
 | Axios | HTTP requests |
 | React Router | Frontend routing |
+| Redux Toolkit | State management |
 | Node.js | JavaScript runtime |
 | NestJS | Backend framework |
 | TypeScript | Backend programming |
 | TypeORM | Database ORM |
 | PostgreSQL | Relational database |
 | JWT | Authentication |
+| bcrypt | Password hashing |
 | Git & GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+| Neon PostgreSQL | Cloud database |
 
 ## Project Structure
 
@@ -151,85 +139,72 @@ Event-Management-Hub-Website/
 
 ## Application Screenshots
 
-### 1. Start Page
-
+### Start Page
 ![Start Page](screenshots/StartPage.png)
 
-### 2. Home Page
-
+### Home Page
 ![Home Page](screenshots/HomePage.png)
 
-### 3. Home Page – Alternative View
-
+### Home Page – Alternative View
 ![Home Page 2](screenshots/HomePage2.png)
 
-### 4. Login Page
-
+### Login Page
 ![Login Page](screenshots/LoginPage.png)
 
-### 5. Signup Page
-
+### Signup Page
 ![Signup Page](screenshots/SignUpPage.png)
 
-### 6. Dashboard
-
+### Dashboard
 ![Dashboard](screenshots/DashboardPage.png)
 
-### 7. Create Event
-
+### Create Event
 ![Create Event](screenshots/CreateEventModal.png)
 
-### 8. My Events
-
+### My Events
 ![My Events](screenshots/MyEventsPage.png)
 
-### 9. Search Events
-
+### Search Events
 ![Search Events](screenshots/SearchEventPage.png)
 
-### 10. View All Events
-
+### View All Events
 ![View All Events](screenshots/ViewAllEvent.png)
 
-### 11. Event Details
-
+### Event Details
 ![Event Details](screenshots/ViewDetailsPage.png)
-
----
 
 ## Database Schema
 
 EventHub uses PostgreSQL as its relational database and TypeORM for database management.
 
-The database contains the following main tables:
+The main database tables are:
 
 | Table | Description |
 |---|---|
 | users | Stores user account information |
 | events | Stores event details |
-| ticket_type | Stores ticket categories and capacity |
+| ticket_type | Stores ticket categories, prices, and quantities |
 | bookings | Stores booking information |
 | bookingitems | Stores individual booking items |
-| migrations | Tracks database migrations |
+| migrations | Tracks executed database migrations |
 
 ### Entity Relationship Diagram
 
 ![EventHub Database ER Diagram](docs/database-erd.png)
 
----
+Database schema changes are managed using TypeORM migrations. Automatic schema synchronization is disabled.
 
 ## Installation and Setup
 
 ### Prerequisites
 
-Install the following before running the application:
+Install the following:
 
 - Node.js
 - npm
-- PostgreSQL
+- PostgreSQL or a Neon PostgreSQL database
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/yash5180/Event-Management-Hub-Website.git
@@ -239,7 +214,7 @@ cd Event-Management-Hub-Website
 
 ### 2. Backend Setup
 
-Navigate to the backend folder:
+Navigate to the backend directory:
 
 ```bash
 cd EventHub-Backend
@@ -251,17 +226,29 @@ Install dependencies:
 npm install
 ```
 
-Create a `.env` file using `.env.example` and configure your PostgreSQL credentials.
+Create a `.env` file using `.env.example` and configure the database connection and required credentials.
 
-Start the backend:
+Run database migrations:
+
+```bash
+npm run migration:run
+```
+
+Start the backend development server:
 
 ```bash
 npm run start:dev
 ```
 
+The backend runs locally on:
+
+```text
+http://localhost:3000
+```
+
 ### 3. Frontend Setup
 
-Open another terminal and navigate to the frontend:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd EventHub-Frontend
@@ -283,72 +270,106 @@ npm run dev
 
 Open the local URL provided by Vite in your browser.
 
----
-
 ## Environment Variables
 
 ### Backend
 
-Create `EventHub-Backend/.env`:
+Create `EventHub-Backend/.env`.
+
+The backend uses the following configuration variables:
 
 ```env
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=your_database_username
-DB_PASSWORD=your_database_password
-DB_NAME=your_database_name
+DATABASE_URL=your_postgresql_connection_string
+JWT_SECRET=your_jwt_secret
+GOOGLE_CLIENT_ID=your_google_client_id
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
+
+Only configure variables required by the corresponding application features.
 
 ### Frontend
 
-Create `EventHub-Frontend/.env`:
+Create `EventHub-Frontend/.env`.
 
 ```env
 VITE_API_URL=http://localhost:3000
 ```
 
-**Important:** Never commit actual `.env` files, passwords, database credentials, or JWT secrets to GitHub.
+For the deployed application, the frontend uses the deployed backend URL instead.
 
-Use the provided `.env.example` files as configuration templates.
-
----
+**Important:** Never commit actual `.env` files, passwords, API secrets, database credentials, or JWT secrets to GitHub. Use the `.env.example` files as configuration templates.
 
 ## API Modules
 
-The NestJS backend is organized into modular components:
+The NestJS backend follows a modular architecture.
 
 | Module | Responsibility |
 |---|---|
-| Auth | User authentication |
+| Auth | User registration and authentication |
 | User | User management |
-| Event | Event creation, retrieval, searching and editing |
+| Event | Event creation, retrieval, searching, and editing |
 | Ticket Type | Ticket category management |
 | Booking | Booking management |
 | Booking Item | Individual booking item management |
 
----
+### Main Authentication Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate an existing user |
+
+Other event, ticket, and booking endpoints are organized within their respective backend modules.
+
+## Deployment Architecture
+
+The application is deployed using the following services:
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Neon PostgreSQL |
+
+The React frontend communicates with the NestJS backend through Axios. The backend connects to PostgreSQL using TypeORM.
+
+Production environment variables are configured through the respective deployment platforms rather than committed to the repository.
 
 ## Security
 
-- Passwords are hashed before storage.
+- Passwords are hashed using bcrypt before storage.
 - JWT-based authentication.
-- HTTP-only cookie-based authentication.
+- HTTP-only authentication cookies.
 - Protected backend routes.
 - Environment variables for sensitive configuration.
 - Server-side request validation.
+- Database schema managed through migrations.
 
----
+## Testing
 
-## Assumptions
+The following application workflows have been tested on the deployed application:
+
+- User registration and login.
+- Event creation and publishing.
+- Event discovery and searching.
+- Viewing event details.
+- Ticket category management.
+- Participant registration and booking.
+- Dashboard and personal event management.
+
+## Assumptions and Design Decisions
 
 - Each registered user manages events associated with their own account.
 - Event information is stored in PostgreSQL.
 - Ticket categories belong to individual events.
 - The backend handles authentication and event data access.
+- Database schema changes are managed through migrations.
 
----
+## Known Limitations and Future Improvements
 
-## Future Improvements
+Potential future improvements include:
 
 - Advanced event landing page builder.
 - Dynamic registration form builder.
@@ -358,7 +379,20 @@ The NestJS backend is organized into modular components:
 - QR-code-based event tickets.
 - Platform administration dashboard.
 
----
+## Demo Video
+
+Add your 3–5 minute application demonstration video here:
+
+`[Insert demo video link]`
+
+## Test Credentials
+
+For reviewer access, provide a dedicated test account after creating it in the deployed application:
+
+- Email: `[Add test account email]`
+- Password: `[Share securely with the reviewer]`
+
+Do not publish your personal account credentials or production secrets.
 
 ## Author
 
@@ -366,9 +400,9 @@ The NestJS backend is organized into modular components:
 
 BE – Computer Science and Engineering
 
-GitHub: [yash5180](https://github.com/yash5180)
+GitHub: https://github.com/yash5180
 
-Project Repository: [Event Management Hub Website](https://github.com/yash5180/Event-Management-Hub-Website)
+Project Repository: https://github.com/yash5180/Event-Management-Hub-Website
 
 ---
 
